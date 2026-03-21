@@ -145,6 +145,91 @@
 
 ---
 
+## [1.7.0] — 2026-03-21 — To'liq dars kontentini qayta yozish (Backend kurs)
+
+### Qayta yozildi (4 fayl)
+
+#### `src/data/nodejs-lessons.js` — 12 dars
+Barcha darslar beginner darajasida, real misollar, har birida vazifa + javob:
+- nodejs-01: Node.js нима? (process, global ob'ektlar)
+- nodejs-02: Modullar (require/module.exports/ESM)
+- nodejs-03: **Async/Await** (try/catch, Promise.all) ← Asosiy mavzu
+- nodejs-04: File System (fs.promises)
+- nodejs-05: HTTP Server (http.createServer)
+- nodejs-06: npm va package.json
+- nodejs-07: Environment Variables (.env, dotenv)
+- nodejs-08: EventEmitter
+- nodejs-09: Error Handling (Custom Error, Express middleware)
+- nodejs-10: Stream va Buffer
+- nodejs-11: Path moduli
+- nodejs-12: Promise va Promise.all
+
+#### `src/data/express-lessons.js` — 12 dars
+- express-01: Express.js нима?
+- express-02: **req.params** — URL parametrlari ← Asosiy mavzu
+- express-03: **req.query** — Query parametrlar ← Asosiy mavzu
+- express-04: **req.body** — So'rov tanasi ← Asosiy mavzu
+- express-05: Middleware
+- express-06: Express Router
+- express-07: Static fayllar va multer
+- express-08: CORS
+- express-09: Error Handling Middleware
+- express-10: **To'liq CRUD API** ← Asosiy mavzu
+- express-11: Input Validation (express-validator)
+- express-12: JWT autentifikatsiya
+
+#### `src/data/api-lessons.js` — 10 dars
+- api-01: **REST API нима?** ← Asosiy mavzu
+- api-02: **HTTP Status Kodlar** (200, 201, 400, 401, 403, 404, 500) ← Asosiy mavzu
+- api-03: GET Endpoints
+- api-04: POST Endpoint
+- api-05: PUT va PATCH
+- api-06: DELETE
+- api-07: **Pagination** (page, limit, skip, jami_sahifalar) ← Asosiy mavzu
+- api-08: **Filtering va Search** (q, kategoriya, narx oraliq) ← Asosiy mavzu
+- api-09: Pagination + Filtering birlashtirilgan
+- api-10: API Xavfsizligi (Rate Limiting, Helmet)
+
+#### `src/data/mongodb-lessons.js` — 12 dars
+- mongodb-01: **MongoDB нима?** (NoSQL vs SQL) ← Asosiy mavzu
+- mongodb-02: Mongoose — ulanish
+- mongodb-03: Schema va Model
+- mongodb-04: **CREATE** — Model.create(), insertMany ← CRUD
+- mongodb-05: **READ** — find(), findById(), select, sort, populate ← CRUD
+- mongodb-06: **UPDATE** — findByIdAndUpdate, $set, $inc, $push ← CRUD
+- mongodb-07: **DELETE** — findByIdAndDelete, deleteMany, soft delete ← CRUD
+- mongodb-08: Query Operatorlari ($gt, $lt, $in, $or, $regex)
+- mongodb-09: Population (ref, populate)
+- mongodb-10: Aggregation ($match, $group, $sort, $project)
+- mongodb-11: Indexes (compound, text, TTL)
+- mongodb-12: To'liq Express + MongoDB CRUD API
+
+### Har bir darsning formati
+- Sodda tavsif (1-2 gap, beginner darajasida)
+- Real hayotiy misol bilan kod (15-40 qator)
+- Annotatsiyalar (muhim qatorlar izohi)
+- Vazifa + ko'rinadigan javob (tryIt.starterCode da izoh sifatida)
+- 1-2 test savoli (quiz)
+
+---
+
+## [1.8.0] — 2026-03-21 — Netlify deploy muammolari hal qilindi
+
+### Qo'shildi
+- `public/_redirects` — React Router uchun. Netlify da to'g'ridan URL kirishda "Page not found" chiqmasligi uchun:
+  ```
+  /*    /index.html   200
+  ```
+
+### Qo'lda bajarish kerak — Firebase Console
+Google login ishlashi uchun Firebase da Netlify domenini qo'shish kerak:
+1. [Firebase Console](https://console.firebase.google.com) → Loyiha → **Authentication**
+2. **Settings** tab → **Authorized domains**
+3. **Add domain** → `sizning-sayt.netlify.app` ni qo'shing
+4. Agar custom domen bo'lsa uni ham qo'shing
+
+---
+
 ## Firestore Rules
 
 ```

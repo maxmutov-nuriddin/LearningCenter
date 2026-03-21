@@ -1,854 +1,1143 @@
 export const apiLessons = [
   {
     id: 'api-01',
-    title: 'Что такое API и REST',
-    description: 'API (Application Programming Interface) — интерфейс для взаимодействия программ. REST — архитектурный стиль для создания веб-API на основе HTTP.',
-    code: `// API — это "меню ресторана": описывает что можно заказать и как
-// REST — набор правил для организации API через HTTP
+    title: 'REST API нима?',
+    description: 'REST API — veb ilovalar uchun muloqot qilish qoidalari. Masalan: mobil ilova serverdan ma\'lumot olish uchun REST API ishlatadi. URL = resurs, HTTP metod = amal.',
+    code: `// REST API — "ofitsiant qoidalari" kabi
+// Siz (client) — buyurtma beruvchi
+// Ofitsiant (API) — so'rovni bajaradi
+// Oshxona (server/database) — ma'lumotlarni saqlaydi
 
-// Принципы REST:
-// 1. Ресурсы идентифицируются через URL
-// 2. Действия определяются HTTP методами
-// 3. Ответы в формате JSON
-// 4. Stateless — каждый запрос независим
+// === REST prinsiplari ===
+// 1. URL — resursni bildiradi (ot, fe'l emas)
+//    ✅ GET /mahsulotlar
+//    ✅ GET /mahsulotlar/5
+//    ❌ GET /mahsulotlarniOl  ← bu REST emas
 
-// Пример RESTful API для блога:
-//
-// ПОЛЬЗОВАТЕЛИ:
-// GET    /api/users          — список пользователей
-// GET    /api/users/42       — пользователь с id=42
-// POST   /api/users          — создать пользователя
-// PUT    /api/users/42       — обновить пользователя
-// DELETE /api/users/42       — удалить пользователя
-//
-// ПОСТЫ ПОЛЬЗОВАТЕЛЯ (вложенный ресурс):
-// GET    /api/users/42/posts — посты пользователя 42
-// POST   /api/users/42/posts — создать пост для пользователя 42
+// 2. HTTP metodlar — amalni bildiradi
+//    GET    → o'qish (READ)
+//    POST   → yaratish (CREATE)
+//    PUT    → to'liq yangilash (UPDATE)
+//    PATCH  → qisman yangilash (UPDATE)
+//    DELETE → o'chirish (DELETE)
 
-// Пример запроса к REST API
-const response = await fetch('https://jsonplaceholder.typicode.com/posts/1');
-const post = await response.json();
-console.log(post);
-// { id: 1, title: '...', body: '...', userId: 1 }`,
+// 3. HTTP Status kodlar — natijani bildiradi
+//    200 OK, 201 Created, 400 Bad Request,
+//    401 Unauthorized, 404 Not Found, 500 Server Error
+
+// === Misol: Onlayn do'kon API ===
+// GET    /mahsulotlar            → barcha mahsulotlar
+// GET    /mahsulotlar/42         → mahsulot id=42
+// POST   /mahsulotlar            → yangi mahsulot qo'shish
+// PUT    /mahsulotlar/42         → mahsulot id=42 ni yangilash
+// DELETE /mahsulotlar/42         → mahsulot id=42 ni o'chirish
+// GET    /kategoriyalar/3/mahsulotlar → kat.3 dagi mahsulotlar
+
+// === Fetch bilan API chaqirish ===
+async function mahsulotlarniOl() {
+  const res = await fetch('https://fakestoreapi.com/products');
+  const mahsulotlar = await res.json();
+  console.log('Mahsulotlar soni:', mahsulotlar.length);
+  console.log('Birinchisi:', mahsulotlar[0].title);
+}
+
+mahsulotlarniOl();`,
     language: 'javascript',
     livePreview: false,
     annotations: [
-      { line: 10, text: 'URL идентифицирует ресурс (существительное), HTTP метод определяет действие (глагол)' },
-      { line: 20, text: 'Вложенные ресурсы показывают отношения: /users/42/posts — посты конкретного пользователя' },
-      { line: 24, text: 'fetch возвращает промис с объектом Response. .json() парсит тело как JSON' },
+      { line: 8, text: 'URL da fe\'l emas, ot ishlatiladi. /mahsulotlarniOl emas, /mahsulotlar + GET metod.' },
+      { line: 12, text: 'HTTP metodlar CRUD amallarini bildiradi. GET=Read, POST=Create, PUT=Update, DELETE=Delete.' },
+      { line: 18, text: 'Status kodlar natijani bildiradi. 2xx=muvaffaqiyat, 4xx=client xatosi, 5xx=server xatosi.' },
     ],
     tryIt: {
-      starterCode: `// Сделайте запрос к https://jsonplaceholder.typicode.com/users/1
-// и выведите имя (name) и email пользователя
-
-async function getUser() {
-  const response = await fetch(/* URL */);
-  const user = await response.json();
-  console.log('Имя:', /* ? */);
-  console.log('Email:', /* ? */);
+      task: 'https://fakestoreapi.com/products/1 dan mahsulot oling. title, price va category ni chiqaring.',
+      starterCode: `async function mahsulotniOl() {
+  const res = await fetch('https://fakestoreapi.com/products/1');
+  const mahsulot = await res.json();
+  console.log('Nomi:', mahsulot.title);
+  console.log('Narxi:', mahsulot.price);
+  console.log('Kategoriya:', mahsulot.category);
 }
 
-getUser();`,
-      task: 'Сделайте GET запрос к JSONPlaceholder, получите пользователя id=1 и выведите его имя и email',
+mahsulotniOl();
+
+// ====== JAVOB ======
+/*
+async function mahsulotniOl() {
+  const res = await fetch('https://fakestoreapi.com/products/1');
+  const m = await res.json();
+  console.log('Nomi:', m.title);
+  console.log('Narxi: $' + m.price);
+  console.log('Kategoriya:', m.category);
+}
+mahsulotniOl();
+*/`,
     },
     quiz: [
       {
-        question: 'Что означает "Stateless" в REST?',
-        options: ['API не хранит данные', 'Каждый запрос независим и содержит всю необходимую информацию', 'Ответы не кэшируются', 'Сервер не имеет состояния'],
+        question: 'REST API da yangi resurs yaratish uchun qaysi HTTP metod ishlatiladi?',
+        options: ['GET', 'POST', 'PUT', 'DELETE'],
         answer: 1,
       },
       {
-        question: 'Какой HTTP метод используется для получения данных без их изменения?',
-        options: ['POST', 'PUT', 'GET', 'FETCH'],
+        question: 'REST API da URL qanday bo\'lishi kerak?',
+        options: [
+          '/getMahsulotlar',
+          '/mahsulotlarniYuklash',
+          '/mahsulotlar (ot, amal emas)',
+          '/fetch/mahsulotlar',
+        ],
         answer: 2,
       },
     ],
   },
+
   {
     id: 'api-02',
-    title: 'HTTP методы и статус коды',
-    description: 'HTTP методы определяют тип операции над ресурсом. Статус коды сообщают о результате запроса: успех, ошибка клиента или сервера.',
-    code: `// === HTTP МЕТОДЫ ===
-// GET    — получение данных (безопасный, идемпотентный)
-// POST   — создание нового ресурса
-// PUT    — полная замена ресурса
-// PATCH  — частичное обновление ресурса
-// DELETE — удаление ресурса
-// HEAD   — как GET, но только заголовки (без тела)
-// OPTIONS — доступные методы (preflight для CORS)
+    title: 'HTTP Status Kodlar',
+    description: 'Status kodlar — server javobining natijasini bildiradi. 200=OK, 201=Yaratildi, 400=Noto\'g\'ri so\'rov, 401=Kirish kerak, 404=Topilmadi, 500=Server xatosi.',
+    code: `const express = require('express');
+const app = express();
+app.use(express.json());
 
-// === СТАТУС КОДЫ ===
-// 2xx — Успех
-const codes = {
-  200: 'OK — запрос успешен',
-  201: 'Created — ресурс создан',
-  204: 'No Content — успех, но без тела ответа',
+// === 2xx — Muvaffaqiyat ===
+app.get('/status-200', (req, res) => {
+  res.status(200).json({ xabar: 'OK — muvaffaqiyatli' });
+});
 
-  // 3xx — Перенаправление
-  301: 'Moved Permanently — постоянный редирект',
-  304: 'Not Modified — используй кэш',
+app.post('/yaratish', (req, res) => {
+  // 201 — yangi resurs yaratildi
+  res.status(201).json({ id: 1, ...req.body });
+});
 
-  // 4xx — Ошибка клиента
-  400: 'Bad Request — неверный запрос',
-  401: 'Unauthorized — нужна аутентификация',
-  403: 'Forbidden — нет прав доступа',
-  404: 'Not Found — ресурс не найден',
-  409: 'Conflict — конфликт (например, дублирование)',
-  422: 'Unprocessable Entity — ошибка валидации',
-  429: 'Too Many Requests — превышен лимит запросов',
+app.delete('/mahsulot/1', (req, res) => {
+  // 204 — muvaffaqiyatli, lekin body yo'q
+  res.status(204).send();
+});
 
-  // 5xx — Ошибка сервера
-  500: 'Internal Server Error — ошибка сервера',
-  502: 'Bad Gateway — ошибка прокси',
-  503: 'Service Unavailable — сервер недоступен',
-};
+// === 4xx — Mijoz xatosi ===
+app.post('/login', (req, res) => {
+  const { email, parol } = req.body;
 
-// Проверка статуса ответа
-const res = await fetch('/api/data');
-if (res.ok) { // ok = true если статус 200-299
-  const data = await res.json();
-} else {
-  console.error(\`Ошибка: \${res.status} \${res.statusText}\`);
-}`,
+  // 400 — noto'g'ri so'rov (validation xatosi)
+  if (!email || !parol) {
+    return res.status(400).json({ xato: 'email va parol kiritilsin' });
+  }
+
+  // 401 — autentifikatsiya kerak
+  if (email !== 'admin' || parol !== '1234') {
+    return res.status(401).json({ xato: 'Kirish rad etildi' });
+  }
+
+  res.json({ token: 'abc123' });
+});
+
+app.get('/admin', (req, res) => {
+  const token = req.headers.authorization;
+
+  // 401 — token yo'q
+  if (!token) return res.status(401).json({ xato: 'Token kerak' });
+
+  // 403 — token bor, lekin ruxsat yo'q
+  if (token !== 'admin-token') {
+    return res.status(403).json({ xato: 'Ruxsat yo\'q' });
+  }
+
+  // 404 — resurs topilmadi
+  const user = null;
+  if (!user) return res.status(404).json({ xato: 'Topilmadi' });
+
+  res.json({ ok: true });
+});
+
+// === 5xx — Server xatosi ===
+app.use((err, req, res, next) => {
+  console.error(err);
+  // 500 — ichki server xatosi
+  res.status(500).json({ xato: 'Server ichki xatosi' });
+});
+
+app.listen(3000);
+
+// === Status kodlar jadvali ===
+// 200 OK             — GET/PUT muvaffaqiyatli
+// 201 Created        — POST muvaffaqiyatli
+// 204 No Content     — DELETE muvaffaqiyatli
+// 400 Bad Request    — Noto'g'ri so'rov/validatsiya
+// 401 Unauthorized   — Token/kirish yo'q
+// 403 Forbidden      — Ruxsat yo'q (token bor, lekin yetarli emas)
+// 404 Not Found      — Resurs topilmadi
+// 409 Conflict       — Resurs allaqachon mavjud (duplicate)
+// 422 Unprocessable  — Semantik xato
+// 500 Server Error   — Server xatosi`,
     language: 'javascript',
     livePreview: false,
     annotations: [
-      { line: 1, text: 'GET и HEAD безопасны (не изменяют данные) и идемпотентны (повтор даёт тот же результат)' },
-      { line: 18, text: '401 = не аутентифицирован (нет или неверный токен). 403 = аутентифицирован, но нет прав' },
-      { line: 34, text: 'res.ok — удобное свойство для проверки успешности (статус 200-299)' },
+      { line: 12, text: '201 Created — POST da yangi resurs yaratildi. 200 emas, 201 to\'g\'riroq.' },
+      { line: 16, text: '204 No Content — DELETE muvaffaqiyatli bo\'lganda. Body yuborilmaydi.' },
+      { line: 25, text: '400 Bad Request — foydalanuvchi noto\'g\'ri ma\'lumot yubordi (validatsiya xatosi).' },
+      { line: 29, text: '401 Unauthorized — autentifikatsiya talab qilinadi. Token yo\'q yoki noto\'g\'ri.' },
+      { line: 39, text: '403 Forbidden — token bor, lekin bu resursga ruxsat yo\'q (masalan, admin sahifaga user kirmoqchi).' },
     ],
     tryIt: {
-      starterCode: `async function apiRequest(url) {
-  const res = await fetch(url);
+      task: 'POST /register da email va parol tekshiring. Email allaqachon bor bo\'lsa 409, validatsiya xatosi 400, muvaffaqiyatli 201 qaytaring.',
+      starterCode: `const express = require('express');
+const app = express();
+app.use(express.json());
 
-  // Добавьте обработку:
-  // Если res.status === 404 — выводите "Не найдено"
-  // Если res.status === 500 — выводите "Ошибка сервера"
-  // Если успех — парсите и возвращайте JSON
+const emails = ['mavjud@mail.com'];
 
-  return null;
-}`,
-      task: 'Добавьте обработку статус-кодов 404, 500 и успешного ответа в функции apiRequest',
+app.post('/register', (req, res) => {
+  const { email, parol } = req.body;
+
+  // 400 — validatsiya
+  if (!email || !parol) {
+    return res.status(400).json({ xato: 'email va parol majburiy' });
+  }
+
+  // 409 — email allaqachon bor
+  if (emails.includes(email)) {
+    return res.status(409).json({ xato: 'Bu email ro\'yxatdan o\'tgan' });
+  }
+
+  // 201 — muvaffaqiyatli
+  emails.push(email);
+  res.status(201).json({ xabar: 'Ro\'yxatdan o\'tdingiz!', email });
+});
+
+app.listen(3000);
+
+// ====== JAVOB ======
+/*
+// POST /register {} → 400
+// POST /register { email: "mavjud@mail.com", parol: "123" } → 409
+// POST /register { email: "yangi@mail.com", parol: "123" } → 201
+*/`,
     },
     quiz: [
       {
-        question: 'Чем 401 Unauthorized отличается от 403 Forbidden?',
-        options: ['Нет разницы', '401 — пользователь не аутентифицирован, 403 — аутентифицирован, но нет прав', '401 — серверная ошибка, 403 — клиентская', '401 для GET, 403 для POST'],
+        question: '401 va 403 statuslarning farqi nima?',
+        options: [
+          'Hech qanday farq yo\'q',
+          '401 — token/login yo\'q, 403 — token bor lekin ruxsat yetarli emas',
+          '401 — server xatosi, 403 — client xatosi',
+          '401 — topilmadi, 403 — to\'liq yangilash kerak',
+        ],
         answer: 1,
       },
     ],
   },
+
   {
     id: 'api-03',
-    title: 'Headers и JSON формат',
-    description: 'HTTP заголовки передают метаданные запроса и ответа. JSON — стандартный формат данных для REST API.',
-    code: `// === ЗАГОЛОВКИ ЗАПРОСА ===
-const response = await fetch('https://api.example.com/data', {
-  method: 'POST',
-  headers: {
-    'Content-Type': 'application/json',   // Тип отправляемых данных
-    'Accept': 'application/json',          // Ожидаемый тип ответа
-    'Authorization': 'Bearer eyJhbGc...', // Токен аутентификации
-    'X-Request-ID': crypto.randomUUID(),  // Кастомный заголовок
-  },
-  body: JSON.stringify({
-    name: 'Алекс',
-    email: 'alex@example.com',
-  }),
-});
+    title: 'GET Endpoints',
+    description: 'GET — ma\'lumot olish uchun. Eng ko\'p ishlatiladigan HTTP metod. URL parametrlar (req.params) va query parametrlar (req.query) bilan ishlaydi.',
+    code: `const express = require('express');
+const app = express();
 
-// === ЗАГОЛОВКИ ОТВЕТА ===
-console.log(response.headers.get('Content-Type'));
-console.log(response.headers.get('X-RateLimit-Remaining'));
-
-// === JSON формат ===
-// Сериализация JavaScript → JSON строка
-const user = { name: 'Алекс', age: 25, tags: ['dev', 'js'] };
-const jsonString = JSON.stringify(user, null, 2); // null, 2 — красивое форматирование
-console.log(jsonString);
-
-// Десериализация JSON строка → JavaScript
-const parsed = JSON.parse('{"name":"Мария","age":30}');
-console.log(parsed.name); // Мария
-
-// Типы данных в JSON:
-// string, number, boolean, null, array, object
-// НЕТ: undefined, Function, Date, Map, Set`,
-    language: 'javascript',
-    livePreview: false,
-    annotations: [
-      { line: 4, text: 'Content-Type: application/json обязателен при отправке JSON в теле запроса' },
-      { line: 7, text: 'Authorization: Bearer <token> — стандартный заголовок для передачи JWT токена' },
-      { line: 10, text: 'JSON.stringify() преобразует JS объект в строку для отправки в теле запроса' },
-      { line: 22, text: 'null, 2 в JSON.stringify добавляют форматирование с отступами — удобно для отладки' },
-    ],
-    tryIt: {
-      starterCode: `// Отправьте POST запрос с JSON телом к https://jsonplaceholder.typicode.com/posts
-// Тело: { title: "Мой пост", body: "Текст поста", userId: 1 }
-// Не забудьте установить Content-Type заголовок
-
-async function createPost() {
-  const response = await fetch('https://jsonplaceholder.typicode.com/posts', {
-    method: 'POST',
-    headers: {
-      // Добавьте Content-Type
-    },
-    body: /* JSON.stringify(...) */,
-  });
-  const data = await response.json();
-  console.log('Создан пост с id:', data.id);
-}
-
-createPost();`,
-      task: 'Добавьте Content-Type заголовок и JSON.stringify для тела запроса',
-    },
-    quiz: [
-      {
-        question: 'Что нужно указать в заголовке при отправке JSON данных?',
-        options: ['Accept: application/json', 'Content-Type: application/json', 'Data-Type: json', 'Format: json'],
-        answer: 1,
-      },
-    ],
-  },
-  {
-    id: 'api-04',
-    title: 'fetch() API',
-    description: 'fetch() — встроенный браузерный API для HTTP запросов. Возвращает промис с объектом Response.',
-    code: `// Базовый GET запрос
-async function getPost(id) {
-  const response = await fetch(\`https://jsonplaceholder.typicode.com/posts/\${id}\`);
-
-  if (!response.ok) {
-    throw new Error(\`HTTP ошибка: \${response.status}\`);
-  }
-
-  return response.json();
-}
-
-// POST запрос с телом
-async function createUser(userData) {
-  const response = await fetch('https://api.example.com/users', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(userData),
-  });
-
-  if (!response.ok) {
-    const errorData = await response.json();
-    throw new Error(errorData.message || 'Ошибка запроса');
-  }
-
-  return response.json();
-}
-
-// Запрос с timeout через AbortController
-async function fetchWithTimeout(url, timeout = 5000) {
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-  try {
-    const response = await fetch(url, { signal: controller.signal });
-    clearTimeout(timeoutId);
-    return response.json();
-  } catch (error) {
-    if (error.name === 'AbortError') {
-      throw new Error('Запрос превысил время ожидания');
-    }
-    throw error;
-  }
-}
-
-// Использование
-getPost(1).then(console.log).catch(console.error);
-fetchWithTimeout('https://api.example.com/slow', 3000).catch(console.error);`,
-    language: 'javascript',
-    livePreview: false,
-    annotations: [
-      { line: 4, text: 'fetch НЕ бросает ошибку при 4xx/5xx — нужно проверять response.ok вручную' },
-      { line: 27, text: 'AbortController позволяет отменить запрос — полезно для реализации timeout' },
-      { line: 29, text: 'setTimeout отменяет запрос через controller.abort(). signal передаётся в options' },
-    ],
-    tryIt: {
-      starterCode: `async function getUsers() {
-  // Запрос к https://jsonplaceholder.typicode.com/users
-  // Обработайте ошибку если response.ok === false
-  // Выведите имена всех пользователей
-
-  const response = await fetch(/* URL */);
-
-  if (/* проверка ошибки */) {
-    throw new Error('Ошибка: ' + response.status);
-  }
-
-  const users = await response.json();
-  users.forEach(user => console.log(user.name));
-}
-
-getUsers().catch(console.error);`,
-      task: 'Выполните fetch запрос, добавьте проверку response.ok и выведите имена всех пользователей',
-    },
-    quiz: [
-      {
-        question: 'Бросает ли fetch() ошибку при статусе 404?',
-        options: ['Да, автоматически', 'Нет, нужно проверять response.ok или response.status вручную', 'Только если указан параметр throwOnError', 'Зависит от браузера'],
-        answer: 1,
-      },
-    ],
-  },
-  {
-    id: 'api-05',
-    title: 'Axios',
-    description: 'Axios — популярная библиотека для HTTP запросов. Автоматически парсит JSON, бросает ошибки при 4xx/5xx и поддерживает перехватчики (interceptors).',
-    code: `import axios from 'axios';
-
-// Создание экземпляра с базовой конфигурацией
-const api = axios.create({
-  baseURL: 'https://api.example.com',
-  timeout: 10000,
-  headers: { 'Content-Type': 'application/json' },
-});
-
-// Перехватчики запросов
-api.interceptors.request.use(
-  (config) => {
-    const token = localStorage.getItem('token');
-    if (token) config.headers.Authorization = \`Bearer \${token}\`;
-    return config;
-  },
-  (error) => Promise.reject(error)
-);
-
-// Перехватчики ответов
-api.interceptors.response.use(
-  (response) => response,
-  (error) => {
-    if (error.response?.status === 401) {
-      localStorage.removeItem('token');
-      window.location.href = '/login';
-    }
-    return Promise.reject(error);
-  }
-);
-
-// GET запрос
-const getUsers = async () => {
-  const { data } = await api.get('/users', {
-    params: { page: 1, limit: 10 }, // ?page=1&limit=10
-  });
-  return data;
-};
-
-// POST запрос
-const createPost = async (postData) => {
-  const { data } = await api.post('/posts', postData);
-  return data;
-};
-
-// Параллельные запросы
-const [users, posts] = await Promise.all([
-  api.get('/users'),
-  api.get('/posts'),
-]);`,
-    language: 'javascript',
-    livePreview: false,
-    annotations: [
-      { line: 4, text: 'axios.create() создаёт экземпляр с общей конфигурацией для всех запросов проекта' },
-      { line: 10, text: 'Interceptors перехватывают запросы/ответы глобально. Удобно для добавления токенов и обработки ошибок' },
-      { line: 32, text: 'params объект автоматически преобразуется в query-строку: { page: 1 } → ?page=1' },
-      { line: 37, text: 'axios автоматически парсит JSON и бросает ошибку при 4xx/5xx — в отличие от fetch' },
-    ],
-    tryIt: {
-      starterCode: `import axios from 'axios';
-
-const api = axios.create({
-  baseURL: 'https://jsonplaceholder.typicode.com',
-});
-
-async function getPostsWithComments(postId) {
-  // Используйте Promise.all для параллельной загрузки:
-  // GET /posts/{postId} и GET /posts/{postId}/comments
-
-  const [postRes, commentsRes] = await Promise.all([
-    /* запрос поста */,
-    /* запрос комментариев */,
-  ]);
-
-  return { post: postRes.data, comments: commentsRes.data };
-}
-
-getPostsWithComments(1).then(console.log);`,
-      task: 'Загрузите пост и его комментарии параллельно через Promise.all с axios',
-    },
-    quiz: [
-      {
-        question: 'Чем axios отличается от fetch в обработке ошибок?',
-        options: ['axios быстрее', 'axios автоматически бросает ошибку при статусах 4xx/5xx, fetch — нет', 'fetch поддерживает interceptors, axios — нет', 'Нет разницы'],
-        answer: 1,
-      },
-    ],
-  },
-  {
-    id: 'api-06',
-    title: 'Обработка ошибок в async коде',
-    description: 'Правильная обработка ошибок в асинхронном коде: try/catch, типы ошибок, пользовательские классы ошибок и стратегии восстановления.',
-    code: `// Кастомный класс ошибок API
-class ApiError extends Error {
-  constructor(message, status, data = null) {
-    super(message);
-    this.name = 'ApiError';
-    this.status = status;
-    this.data = data;
-  }
-}
-
-// Универсальная функция запроса с обработкой ошибок
-async function apiFetch(url, options = {}) {
-  try {
-    const response = await fetch(url, options);
-
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => null);
-      throw new ApiError(
-        errorData?.message || \`HTTP \${response.status}\`,
-        response.status,
-        errorData
-      );
-    }
-
-    return response.json();
-  } catch (error) {
-    if (error instanceof ApiError) throw error;
-    // Сетевая ошибка (нет соединения)
-    if (error.name === 'TypeError') {
-      throw new ApiError('Нет соединения с сервером', 0);
-    }
-    throw error;
-  }
-}
-
-// Использование с детальной обработкой ошибок
-async function loadUserProfile(userId) {
-  try {
-    const user = await apiFetch(\`/api/users/\${userId}\`);
-    return user;
-  } catch (error) {
-    if (error instanceof ApiError) {
-      switch (error.status) {
-        case 401: return redirectToLogin();
-        case 403: return showAccessDenied();
-        case 404: return showNotFound(\`Пользователь \${userId} не найден\`);
-        case 0: return showOfflineMessage();
-        default: return showError(error.message);
-      }
-    }
-    throw error; // Непредвиденная ошибка
-  }
-}`,
-    language: 'javascript',
-    livePreview: false,
-    annotations: [
-      { line: 2, text: 'Кастомный класс ApiError хранит HTTP статус и данные ошибки для детальной обработки' },
-      { line: 15, text: 'Каждый !response.ok бросает ApiError с кодом статуса — можно различать типы ошибок' },
-      { line: 26, text: 'TypeError обычно означает сетевую ошибку (нет интернета, неверный URL)' },
-      { line: 39, text: 'switch по error.status позволяет по-разному реагировать на разные типы ошибок' },
-    ],
-    tryIt: {
-      starterCode: `async function fetchData(url) {
-  try {
-    const res = await fetch(url);
-
-    if (!res.ok) {
-      // Бросьте ошибку с сообщением "Ошибка: " + res.status
-    }
-
-    return await res.json();
-  } catch (error) {
-    // Если это уже Error с нашим сообщением — пробросьте
-    // Иначе — выведите "Сетевая ошибка"
-    console.error(/* ? */);
-    return null;
-  }
-}`,
-      task: 'Добавьте бросание ошибки при !res.ok и разделение обработки сетевых ошибок от HTTP ошибок',
-    },
-    quiz: [
-      {
-        question: 'Что такое TypeError при использовании fetch()?',
-        options: ['Неверный формат JSON', 'Сетевая ошибка: нет соединения или неверный URL', 'Ошибка типа данных в коде', 'Превышен таймаут'],
-        answer: 1,
-      },
-    ],
-  },
-  {
-    id: 'api-07',
-    title: 'Promise.all, race, allSettled',
-    description: 'Методы класса Promise позволяют управлять группами асинхронных операций: параллельное выполнение, гонка и обработка частичных ошибок.',
-    code: `// Promise.all — все или ничего
-async function loadDashboard(userId) {
-  try {
-    const [user, posts, notifications] = await Promise.all([
-      fetch(\`/api/users/\${userId}\`).then(r => r.json()),
-      fetch(\`/api/users/\${userId}/posts\`).then(r => r.json()),
-      fetch(\`/api/notifications?userId=\${userId}\`).then(r => r.json()),
-    ]);
-    return { user, posts, notifications };
-  } catch (error) {
-    // Если ХОТЬ ОДИН запрос упал — попадаем сюда
-    console.error('Один из запросов упал:', error);
-  }
-}
-
-// Promise.allSettled — ждёт все, фиксирует успехи и ошибки
-async function loadWidgets(widgetIds) {
-  const results = await Promise.allSettled(
-    widgetIds.map(id => fetch(\`/api/widgets/\${id}\`).then(r => r.json()))
-  );
-
-  const loaded = results
-    .filter(r => r.status === 'fulfilled')
-    .map(r => r.value);
-
-  const failed = results
-    .filter(r => r.status === 'rejected')
-    .map(r => r.reason.message);
-
-  console.log(\`Загружено: \${loaded.length}, ошибок: \${failed.length}\`);
-  return loaded;
-}
-
-// Promise.race — кто первый ответит
-async function fetchWithFallback(primaryUrl, fallbackUrl) {
-  return Promise.race([
-    fetch(primaryUrl).then(r => r.json()),
-    fetch(fallbackUrl).then(r => r.json()),
-    new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout')), 5000)),
-  ]);
-}
-
-// Promise.any — первый успешный (ES2021)
-const data = await Promise.any([
-  fetch('/api/cdn1/data').then(r => r.json()),
-  fetch('/api/cdn2/data').then(r => r.json()),
-]);`,
-    language: 'javascript',
-    livePreview: false,
-    annotations: [
-      { line: 3, text: 'Promise.all выполняет все параллельно и ждёт завершения. Быстрее последовательного выполнения' },
-      { line: 9, text: 'Если хотя бы один промис в Promise.all rejected — весь Promise.all будет rejected' },
-      { line: 17, text: 'Promise.allSettled ждёт ВСЕ промисы. Статус fulfilled или rejected для каждого' },
-      { line: 33, text: 'Promise.race — побеждает первый завершившийся промис, будь то успех или ошибка' },
-    ],
-    tryIt: {
-      starterCode: `// Загрузите данные с трёх разных URL параллельно
-// Используйте Promise.allSettled чтобы получить все результаты
-// (некоторые могут завершиться ошибкой)
-
-const urls = [
-  'https://jsonplaceholder.typicode.com/posts/1',
-  'https://jsonplaceholder.typicode.com/posts/2',
-  'https://jsonplaceholder.typicode.com/invalid-url',
+const kitoblar = [
+  { id: 1, nom: 'Clean Code', muallif: 'Robert Martin', yil: 2008, janr: 'programming' },
+  { id: 2, nom: 'The Pragmatic Programmer', muallif: 'Andy Hunt', yil: 1999, janr: 'programming' },
+  { id: 3, nom: 'Design Patterns', muallif: 'Gang of Four', yil: 1994, janr: 'programming' },
+  { id: 4, nom: 'Harry Potter', muallif: 'Rowling', yil: 1997, janr: 'fiction' },
 ];
 
-async function loadAll(urls) {
-  const results = await Promise.allSettled(
-    urls.map(url => fetch(url).then(r => r.json()))
+// === 1. Barcha kitoblar ===
+// GET /kitoblar
+// GET /kitoblar?janr=programming
+// GET /kitoblar?q=code
+app.get('/kitoblar', (req, res) => {
+  const { janr, q, sort } = req.query;
+  let natija = [...kitoblar];
+
+  if (janr) natija = natija.filter(k => k.janr === janr);
+  if (q) natija = natija.filter(k =>
+    k.nom.toLowerCase().includes(q.toLowerCase())
   );
+  if (sort === 'yil') natija.sort((a, b) => a.yil - b.yil);
 
-  // Выведите количество успешных и неудачных запросов
-}
-
-loadAll(urls);`,
-      task: 'Используйте Promise.allSettled и подсчитайте количество успешных (fulfilled) и неудачных (rejected) запросов',
-    },
-    quiz: [
-      {
-        question: 'Когда использовать Promise.allSettled вместо Promise.all?',
-        options: ['Когда нужно ускорить запросы', 'Когда нужно получить результаты всех промисов, даже если часть из них упала с ошибкой', 'Для последовательного выполнения', 'Когда промисов больше 10'],
-        answer: 1,
-      },
-    ],
-  },
-  {
-    id: 'api-08',
-    title: 'Query параметры и тело запроса',
-    description: 'Данные передаются в API разными способами: query-строка для фильтрации/пагинации, тело запроса для создания/обновления данных.',
-    code: `// === QUERY ПАРАМЕТРЫ (в URL) ===
-// Используются для: фильтрация, поиск, пагинация, сортировка
-
-function buildUrl(baseUrl, params) {
-  const url = new URL(baseUrl);
-  Object.entries(params).forEach(([key, value]) => {
-    if (value !== undefined && value !== null && value !== '') {
-      url.searchParams.append(key, value);
-    }
+  res.json({
+    muvaffaqiyat: true,
+    jami: natija.length,
+    natija,
   });
-  return url.toString();
-}
-
-// GET /api/products?category=electronics&minPrice=1000&page=2&limit=20&sort=price
-const url = buildUrl('https://api.example.com/products', {
-  category: 'electronics',
-  minPrice: 1000,
-  maxPrice: 50000,
-  page: 2,
-  limit: 20,
-  sort: 'price',
 });
 
-const products = await fetch(url).then(r => r.json());
-
-// === ТЕЛО ЗАПРОСА (body) ===
-// Используется для: создание, обновление, удаление
-
-// Создание нового ресурса (POST)
-const newProduct = await fetch('/api/products', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({
-    name: 'Ноутбук',
-    price: 49999,
-    category: 'electronics',
-    stock: 10,
-  }),
-}).then(r => r.json());
-
-// Частичное обновление (PATCH)
-const updated = await fetch(\`/api/products/\${newProduct.id}\`, {
-  method: 'PATCH',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ price: 45999 }), // Только изменённые поля
-}).then(r => r.json());`,
-    language: 'javascript',
-    livePreview: false,
-    annotations: [
-      { line: 4, text: 'URL API с объектом searchParams позволяет безопасно строить URL с параметрами' },
-      { line: 6, text: 'Фильтрация undefined/null значений предотвращает добавление пустых параметров в URL' },
-      { line: 26, text: 'POST с телом: всегда указывайте Content-Type: application/json при отправке JSON' },
-      { line: 38, text: 'PATCH обновляет только переданные поля. PUT заменяет ресурс целиком' },
-    ],
-    tryIt: {
-      starterCode: `// Используйте buildUrl для создания URL с параметрами
-// Загрузите посты с https://jsonplaceholder.typicode.com/posts
-// с параметром ?userId=1
-
-function buildUrl(base, params) {
-  const url = new URL(base);
-  Object.entries(params).forEach(([k, v]) => url.searchParams.append(k, v));
-  return url.toString();
-}
-
-async function getPostsByUser(userId) {
-  const url = buildUrl('https://jsonplaceholder.typicode.com/posts', {
-    userId: /* ? */,
-  });
-  const posts = await fetch(url).then(r => r.json());
-  console.log(\`Найдено \${posts.length} постов\`);
-}
-
-getPostsByUser(1);`,
-      task: 'Используйте buildUrl для добавления параметра userId=1 и загрузите посты пользователя',
-    },
-    quiz: [
-      {
-        question: 'Когда данные передаются в query-строке URL, а когда в теле запроса?',
-        options: ['Query — всегда, body — никогда', 'Query — для GET (фильтры, пагинация), body — для POST/PUT/PATCH (создание/обновление)', 'Body — всегда быстрее', 'Нет разницы'],
-        answer: 1,
-      },
-    ],
-  },
-  {
-    id: 'api-09',
-    title: 'Аутентификация — Bearer токены',
-    description: 'JWT (JSON Web Token) — стандарт токенов аутентификации. Bearer токен передаётся в заголовке Authorization для доступа к защищённым ресурсам.',
-    code: `// === Вход и получение токена ===
-async function login(email, password) {
-  const response = await fetch('/api/auth/login', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, password }),
-  });
-
-  if (!response.ok) throw new Error('Неверные данные для входа');
-
-  const { token, refreshToken, user } = await response.json();
-
-  // Сохранение токенов
-  localStorage.setItem('accessToken', token);
-  localStorage.setItem('refreshToken', refreshToken);
-
-  return user;
-}
-
-// === Класс для работы с API (с токеном) ===
-class AuthenticatedApi {
-  constructor(baseUrl) {
-    this.baseUrl = baseUrl;
-  }
-
-  getToken() {
-    return localStorage.getItem('accessToken');
-  }
-
-  async request(path, options = {}) {
-    const response = await fetch(this.baseUrl + path, {
-      ...options,
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': \`Bearer \${this.getToken()}\`,
-        ...options.headers,
-      },
+// === 2. Bitta kitob ===
+// GET /kitoblar/1
+app.get('/kitoblar/:id', (req, res) => {
+  const kitob = kitoblar.find(k => k.id === parseInt(req.params.id));
+  if (!kitob) {
+    return res.status(404).json({
+      muvaffaqiyat: false,
+      xato: 'Kitob topilmadi',
     });
-
-    if (response.status === 401) {
-      await this.refreshAccessToken();
-      return this.request(path, options); // Повтор запроса
-    }
-
-    return response.json();
   }
+  res.json({ muvaffaqiyat: true, natija: kitob });
+});
 
-  async refreshAccessToken() {
-    const refreshToken = localStorage.getItem('refreshToken');
-    const { token } = await fetch('/api/auth/refresh', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ refreshToken }),
-    }).then(r => r.json());
-    localStorage.setItem('accessToken', token);
-  }
-}
+// === Standart API javob formati ===
+// Muvaffaqiyatli:
+// { "muvaffaqiyat": true, "jami": 4, "natija": [...] }
+// Xato:
+// { "muvaffaqiyat": false, "xato": "Xato xabari" }
 
-const api = new AuthenticatedApi('https://api.example.com');
-const profile = await api.request('/profile');`,
+app.listen(3000);`,
     language: 'javascript',
     livePreview: false,
     annotations: [
-      { line: 13, text: 'Access token хранится в localStorage (менее безопасно) или httpOnly cookie (лучше)' },
-      { line: 30, text: 'Authorization: Bearer <token> — стандартный заголовок. Bearer означает "предъявитель"' },
-      { line: 37, text: 'При 401 пробуем обновить access token через refresh token и повторить запрос' },
+      { line: 15, text: 'Bir nechta query parametr: janr, q (qidiruv), sort. Barchasi optional (majburiy emas).' },
+      { line: 26, text: 'Standart javob formati: muvaffaqiyat + jami + natija. Barcha API da bir xil bo\'lsa yaxshi.' },
+      { line: 32, text: 'parseInt(req.params.id) — URL parametr string bo\'ladi, raqamga aylantirish kerak.' },
     ],
     tryIt: {
-      starterCode: `// Создайте функцию authFetch, которая:
-// 1. Берёт токен из localStorage.getItem('token')
-// 2. Добавляет заголовок Authorization: Bearer <token>
-// 3. Выполняет fetch запрос
-// 4. Если 401 — выводит 'Сессия истекла, войдите снова'
+      task: 'GET /users va GET /users/:id yarating. users massivi bilan ishlang. ?role=admin filtri qo\'shing.',
+      starterCode: `const express = require('express');
+const app = express();
 
-async function authFetch(url, options = {}) {
-  const token = localStorage.getItem('token');
+const users = [
+  { id: 1, ism: 'Ali', role: 'admin' },
+  { id: 2, ism: 'Vali', role: 'user' },
+  { id: 3, ism: 'Hasan', role: 'admin' },
+];
 
-  const response = await fetch(url, {
-    ...options,
-    headers: {
-      // Добавьте Authorization заголовок
-      ...options.headers,
-    },
-  });
+app.get('/users', (req, res) => {
+  const { role } = req.query;
+  const natija = role ? users.filter(u => u.role === role) : users;
+  res.json({ jami: natija.length, natija });
+});
 
-  if (response.status === 401) {
-    // Обработайте истечение сессии
-  }
+app.get('/users/:id', (req, res) => {
+  const user = users.find(u => u.id === parseInt(req.params.id));
+  if (!user) return res.status(404).json({ xato: 'Topilmadi' });
+  res.json(user);
+});
 
-  return response.json();
-}`,
-      task: 'Добавьте Bearer токен в заголовок Authorization и обработайте статус 401',
+app.listen(3000);
+
+// ====== JAVOB ======
+/*
+// GET /users          → jami: 3
+// GET /users?role=admin → jami: 2 (Ali, Hasan)
+// GET /users/1        → { id: 1, ism: 'Ali', role: 'admin' }
+// GET /users/99       → 404 Topilmadi
+*/`,
     },
     quiz: [
       {
-        question: 'Как передаётся JWT токен в HTTP запросе?',
-        options: ['В теле запроса', 'В query параметре ?token=...', 'В заголовке Authorization: Bearer <token>', 'В cookie с именем jwt'],
+        question: 'GET /users?role=admin da role qayerdan olinadi?',
+        options: ['req.params.role', 'req.body.role', 'req.query.role', 'req.headers.role'],
         answer: 2,
       },
     ],
   },
+
   {
-    id: 'api-10',
-    title: 'Работа с реальным API',
-    description: 'Практика работы с публичными API: изучение документации, аутентификация через API ключ, обработка пагинации и реальных данных.',
-    code: `// Работа с реальным API — JSONPlaceholder для практики
-const BASE_URL = 'https://jsonplaceholder.typicode.com';
+    id: 'api-04',
+    title: 'POST Endpoint — Yaratish',
+    description: 'POST — yangi ma\'lumot yaratish uchun. Body da JSON ma\'lumot yuboriladi. Validatsiya qilinadi. Muvaffaqiyatli bo\'lsa 201 status qaytariladi.',
+    code: `const express = require('express');
+const app = express();
+app.use(express.json());  // req.body uchun shart!
 
-// Полноценный API клиент
-class BlogApiClient {
-  constructor(baseUrl) {
-    this.baseUrl = baseUrl;
-  }
+let kurslar = [
+  { id: 1, nom: 'JavaScript', narx: 500000, dars: 40 },
+];
+let keyingiId = 2;
 
-  async get(path, params = {}) {
-    const url = new URL(this.baseUrl + path);
-    Object.entries(params).forEach(([k, v]) => url.searchParams.append(k, v));
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(\`Ошибка \${res.status}: \${res.statusText}\`);
-    return res.json();
-  }
+// === POST /kurslar — yangi kurs yaratish ===
+app.post('/kurslar', (req, res) => {
+  const { nom, narx, dars } = req.body;
 
-  async post(path, data) {
-    const res = await fetch(this.baseUrl + path, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
+  // === Validatsiya ===
+  const xatolar = [];
+  if (!nom) xatolar.push('nom majburiy');
+  if (!narx || narx <= 0) xatolar.push('narx musbat son bo\'lsin');
+  if (!dars || dars <= 0) xatolar.push('dars soni musbat bo\'lsin');
+
+  if (xatolar.length > 0) {
+    return res.status(400).json({
+      muvaffaqiyat: false,
+      xatolar,
     });
-    return res.json();
   }
 
-  // Загрузка постов с пагинацией
-  async getPosts({ page = 1, limit = 10, userId } = {}) {
-    const params = { _page: page, _limit: limit };
-    if (userId) params.userId = userId;
-    return this.get('/posts', params);
-  }
+  // === Yaratish ===
+  const yangiKurs = {
+    id: keyingiId++,
+    nom: nom.trim(),
+    narx: Number(narx),
+    dars: Number(dars),
+    yaratilgan: new Date().toISOString(),
+  };
 
-  async getPost(id) { return this.get(\`/posts/\${id}\`); }
-  async getComments(postId) { return this.get(\`/posts/\${postId}/comments\`); }
-  async getUser(id) { return this.get(\`/users/\${id}\`); }
+  kurslar.push(yangiKurs);
 
-  async getPostWithDetails(postId) {
-    const [post, comments] = await Promise.all([
-      this.getPost(postId),
-      this.getComments(postId),
-    ]);
-    const author = await this.getUser(post.userId);
-    return { ...post, author, comments };
-  }
-}
+  // 201 Created — yangi resurs yaratildi
+  res.status(201).json({
+    muvaffaqiyat: true,
+    natija: yangiKurs,
+  });
+});
 
-// Использование
-const client = new BlogApiClient(BASE_URL);
-const postWithDetails = await client.getPostWithDetails(1);
-console.log(\`Пост: "\${postWithDetails.title}"\`);
-console.log(\`Автор: \${postWithDetails.author.name}\`);
-console.log(\`Комментариев: \${postWithDetails.comments.length}\`);`,
+app.listen(3000);
+
+// === Test so'rovlar ===
+// POST /kurslar
+// Body: { "nom": "React", "narx": 700000, "dars": 35 }
+// Javob 201: { "muvaffaqiyat": true, "natija": { "id": 2, "nom": "React", ... } }
+
+// POST /kurslar
+// Body: { "nom": "" }
+// Javob 400: { "muvaffaqiyat": false, "xatolar": ["nom majburiy", "narx musbat..."] }`,
     language: 'javascript',
     livePreview: false,
     annotations: [
-      { line: 5, text: 'Класс API клиента инкапсулирует логику запросов — код компонентов становится чище' },
-      { line: 10, text: 'URL API с searchParams безопасно строит URL — автоматически кодирует специальные символы' },
-      { line: 36, text: 'Promise.all загружает пост и комментарии параллельно, затем последовательно загружает автора' },
+      { line: 13, text: 'req.body — JSON body dagi ma\'lumotlar. express.json() middleware bo\'lmasa undefined.' },
+      { line: 15, text: 'Validatsiya — barcha xatolarni massivga yig\'ib, bitta javobda yuborish. UX uchun yaxshi.' },
+      { line: 30, text: '.trim() — bo\'sh joylarni olib tashlash. "  React  " → "React".' },
+      { line: 38, text: 'res.status(201) — yangi resurs yaratildi. 200 emas 201 ishlatish REST standart.' },
     ],
     tryIt: {
-      starterCode: `const BASE_URL = 'https://jsonplaceholder.typicode.com';
+      task: 'POST /students da { ism, email, yosh } yarating. Email @ belgisi bo\'lmasa 400, muvaffaqiyatli bo\'lsa 201.',
+      starterCode: `const express = require('express');
+const app = express();
+app.use(express.json());
 
-// Создайте функцию getUserWithPosts(userId):
-// 1. Загружает пользователя GET /users/{id}
-// 2. Загружает посты GET /posts?userId={id}
-// 3. Возвращает { user, posts, postCount }
+let talabalar = [];
+let id = 1;
 
-async function getUserWithPosts(userId) {
-  // Загрузите пользователя и посты параллельно через Promise.all
-  // Верните объект с user, posts и postCount
+app.post('/students', (req, res) => {
+  const { ism, email, yosh } = req.body;
 
-}
+  if (!ism || !email || !yosh) {
+    return res.status(400).json({ xato: 'Barcha maydonlar majburiy' });
+  }
 
-getUserWithPosts(1).then(data => {
-  console.log(\`Пользователь: \${data.user.name}\`);
-  console.log(\`Количество постов: \${data.postCount}\`);
-});`,
-      task: 'Реализуйте getUserWithPosts: параллельная загрузка пользователя и его постов через Promise.all',
+  if (!email.includes('@')) {
+    return res.status(400).json({ xato: 'Email noto\'g\'ri' });
+  }
+
+  const yangi = { id: id++, ism, email, yosh };
+  talabalar.push(yangi);
+  res.status(201).json({ muvaffaqiyat: true, natija: yangi });
+});
+
+app.listen(3000);
+
+// ====== JAVOB ======
+/*
+// POST /students { "ism": "Ali", "email": "ali@mail.com", "yosh": 20 }
+// → 201: { muvaffaqiyat: true, natija: { id: 1, ... } }
+// POST /students { "ism": "Vali", "email": "noto'g'ri-email" }
+// → 400: Email noto'g'ri
+*/`,
     },
     quiz: [
       {
-        question: 'Как правильно изучить незнакомый API?',
-        options: ['Попробовать наугад разные URL', 'Прочитать документацию, изучить базовый URL, методы аутентификации и структуру эндпоинтов', 'Только через Postman', 'Скопировать чужой код'],
+        question: 'POST so\'rovda yangi resurs yaratilganda qaysi status kodi qaytarilishi kerak?',
+        options: ['200 OK', '201 Created', '204 No Content', '202 Accepted'],
+        answer: 1,
+      },
+    ],
+  },
+
+  {
+    id: 'api-05',
+    title: 'PUT va PATCH — Yangilash',
+    description: 'PUT — resursni to\'liq almashtirish. PATCH — faqat yuborilgan maydonlarni yangilash. Amalda PATCH ko\'proq ishlatiladi, chunki foydalanuvchi hamma narsani qayta yuborishi shart emas.',
+    code: `const express = require('express');
+const app = express();
+app.use(express.json());
+
+let mahsulotlar = [
+  { id: 1, nom: 'Noutbuk', narx: 5000000, rang: 'qora', miqdor: 10 },
+  { id: 2, nom: 'Telefon', narx: 2000000, rang: 'oq', miqdor: 25 },
+];
+
+// === PUT — to'liq almashtirish ===
+// Body: { "nom": "Yangi Noutbuk", "narx": 6000000, "rang": "kumush", "miqdor": 8 }
+app.put('/mahsulotlar/:id', (req, res) => {
+  const id = parseInt(req.params.id);
+  const idx = mahsulotlar.findIndex(m => m.id === id);
+
+  if (idx === -1) {
+    return res.status(404).json({ xato: 'Topilmadi' });
+  }
+
+  // PUT — barcha maydonlarni almashtiradi
+  mahsulotlar[idx] = { id, ...req.body };
+  res.json({ muvaffaqiyat: true, natija: mahsulotlar[idx] });
+});
+
+// === PATCH — faqat yuborilgan maydonlarni yangilash ===
+// Body: { "narx": 5500000 }  ← faqat narx yangilanadi
+app.patch('/mahsulotlar/:id', (req, res) => {
+  const id = parseInt(req.params.id);
+  const idx = mahsulotlar.findIndex(m => m.id === id);
+
+  if (idx === -1) {
+    return res.status(404).json({ xato: 'Topilmadi' });
+  }
+
+  // PATCH — eski ma'lumotga yangilarni qo'shadi (spread)
+  mahsulotlar[idx] = {
+    ...mahsulotlar[idx],   // eski ma'lumotlar
+    ...req.body,           // yangi ma'lumotlar (eski ni ustiga yozadi)
+    id,                    // id o'zgarmasin!
+  };
+
+  res.json({ muvaffaqiyat: true, natija: mahsulotlar[idx] });
+});
+
+app.listen(3000);
+
+// === Farq ===
+// PUT  → { id: 1, nom: "Noutbuk", narx: 6000000, rang: "kumush", miqdor: 8 }
+//        (barcha maydonlarni qayta yuborish kerak!)
+// PATCH → { narx: 5500000 }
+//        (faqat narx o'zgaradi, qolganlar saqlanadi)`,
+    language: 'javascript',
+    livePreview: false,
+    annotations: [
+      { line: 20, text: 'PUT: { id, ...req.body } — id saqlanadi, qolgan barcha maydonlar req.body bilan almashadi.' },
+      { line: 35, text: 'PATCH: { ...eski, ...yangi } — spread operator. Yangi maydon eski ni ustiga yozadi.' },
+      { line: 38, text: 'id: saqlab qolish — spread da id ham o\'zgarishi mumkin, shuning uchun qayta qo\'yamiz.' },
+    ],
+    tryIt: {
+      task: 'PATCH /users/:id da faqat yuborilgan maydonlarni yangilang. id va email o\'zgartirilmasin.',
+      starterCode: `const express = require('express');
+const app = express();
+app.use(express.json());
+
+let users = [
+  { id: 1, ism: 'Ali', email: 'ali@mail.com', yosh: 25 },
+  { id: 2, ism: 'Vali', email: 'vali@mail.com', yosh: 30 },
+];
+
+app.patch('/users/:id', (req, res) => {
+  const id = parseInt(req.params.id);
+  const idx = users.findIndex(u => u.id === id);
+
+  if (idx === -1) return res.status(404).json({ xato: 'Topilmadi' });
+
+  // id va email o'zgartirilmasin
+  const { id: _, email: __, ...yangiMaydonlar } = req.body;
+
+  users[idx] = { ...users[idx], ...yangiMaydonlar };
+  res.json(users[idx]);
+});
+
+app.listen(3000);
+
+// ====== JAVOB ======
+/*
+// PATCH /users/1 { "yosh": 26 }
+// → { id: 1, ism: 'Ali', email: 'ali@mail.com', yosh: 26 }
+// PATCH /users/1 { "ism": "Alisher" }
+// → { id: 1, ism: 'Alisher', email: 'ali@mail.com', yosh: 26 }
+*/`,
+    },
+    quiz: [
+      {
+        question: 'PUT va PATCH qanday farq qiladi?',
+        options: [
+          'Hech qanday farq yo\'q',
+          'PUT — to\'liq almashtiradi (barcha maydon kerak), PATCH — faqat yuborilganlarni yangilaydi',
+          'PATCH — o\'chirish uchun ishlatiladi',
+          'PUT faqat string maydonlarni yangilaydi',
+        ],
+        answer: 1,
+      },
+    ],
+  },
+
+  {
+    id: 'api-06',
+    title: 'DELETE Endpoint',
+    description: 'DELETE — resursni o\'chirish. Muvaffaqiyatli o\'chirilganda 204 No Content qaytariladi. Soft delete (o\'chirildi deb belgilash) va hard delete (to\'liq o\'chirish) mavjud.',
+    code: `const express = require('express');
+const app = express();
+app.use(express.json());
+
+let users = [
+  { id: 1, ism: 'Ali', ochirilgan: false },
+  { id: 2, ism: 'Vali', ochirilgan: false },
+  { id: 3, ism: 'Hasan', ochirilgan: false },
+];
+
+// === Hard Delete — to'liq o'chirish ===
+app.delete('/users/:id/hard', (req, res) => {
+  const id = parseInt(req.params.id);
+  const idx = users.findIndex(u => u.id === id);
+
+  if (idx === -1) {
+    return res.status(404).json({ xato: 'Topilmadi' });
+  }
+
+  users.splice(idx, 1);
+  res.status(204).send();  // Body yuborilmaydi
+});
+
+// === Soft Delete — o'chirildi deb belgilash ===
+// (Amalda eng ko'p ishlatiladigan usul)
+app.delete('/users/:id', (req, res) => {
+  const id = parseInt(req.params.id);
+  const user = users.find(u => u.id === id);
+
+  if (!user) {
+    return res.status(404).json({ xato: 'Topilmadi' });
+  }
+
+  if (user.ochirilgan) {
+    return res.status(409).json({ xato: 'Allaqachon o\'chirilgan' });
+  }
+
+  // O'chirish emas, belgilash
+  user.ochirilgan = true;
+  user.ochirilganVaqt = new Date().toISOString();
+
+  res.status(200).json({
+    xabar: 'Muvaffaqiyatli o\'chirildi',
+    id: user.id,
+  });
+});
+
+// GET da o'chirilganlarni ko'rsatmaslik
+app.get('/users', (req, res) => {
+  const faol = users.filter(u => !u.ochirilgan);
+  res.json(faol);
+});
+
+app.listen(3000);`,
+    language: 'javascript',
+    livePreview: false,
+    annotations: [
+      { line: 20, text: '204 No Content — o\'chirishdan keyin standart status. Body yo\'q, faqat 204.' },
+      { line: 26, text: 'Soft delete — ma\'lumotni bazadan o\'chirmasdan, ochirilgan=true deb belgilash. Tarix uchun muhim.' },
+      { line: 47, text: 'GET da filter — o\'chirilgan ma\'lumotlarni ko\'rsatmaslik. !u.ochirilgan = faol yozuvlar.' },
+    ],
+    tryIt: {
+      task: 'DELETE /posts/:id da postni massivdan o\'chiring. 204 qaytaring. Post topilmasa 404.',
+      starterCode: `const express = require('express');
+const app = express();
+app.use(express.json());
+
+let postlar = [
+  { id: 1, sarlavha: 'Birinchi post' },
+  { id: 2, sarlavha: 'Ikkinchi post' },
+];
+
+app.delete('/posts/:id', (req, res) => {
+  const id = parseInt(req.params.id);
+  const idx = postlar.findIndex(p => p.id === id);
+
+  if (idx === -1) {
+    return res.status(404).json({ xato: 'Post topilmadi' });
+  }
+
+  postlar.splice(idx, 1);
+  res.status(204).send();
+});
+
+app.listen(3000);
+
+// ====== JAVOB ======
+/*
+// DELETE /posts/1 → 204 (body yo'q)
+// DELETE /posts/99 → 404 { xato: 'Post topilmadi' }
+*/`,
+    },
+    quiz: [
+      {
+        question: 'Soft delete nima?',
+        options: [
+          'Ma\'lumotni bazadan to\'liq o\'chirish',
+          'Ma\'lumotni o\'chirmasdan, o\'chirildi deb belgilash (ochirilgan: true)',
+          'Ma\'lumotni arxivga ko\'chirish',
+          'DELETE HTTP metodini ishlatish',
+        ],
+        answer: 1,
+      },
+    ],
+  },
+
+  {
+    id: 'api-07',
+    title: 'Pagination — Sahifalash',
+    description: 'Pagination — katta ma\'lumotlar to\'plamini bo\'laklarga (sahifalarga) bo\'lib yuborish. 10000 ta yozuvni bir yo\'la yuborish o\'rniga, har safar 10-20 tadan yuboriladi.',
+    code: `const express = require('express');
+const app = express();
+
+// 50 ta soxta mahsulot yaratamiz
+const mahsulotlar = Array.from({ length: 50 }, (_, i) => ({
+  id: i + 1,
+  nom: \`Mahsulot \${i + 1}\`,
+  narx: Math.floor(Math.random() * 1000000) + 50000,
+}));
+
+// === Sahifalash ===
+// GET /mahsulotlar?page=1&limit=10
+// GET /mahsulotlar?page=2&limit=5
+app.get('/mahsulotlar', (req, res) => {
+  // 1. Parametrlarni olish (standart qiymatlar bilan)
+  const page = parseInt(req.query.page) || 1;
+  const limit = parseInt(req.query.limit) || 10;
+
+  // 2. Qiymatlarni tekshirish
+  if (page < 1) return res.status(400).json({ xato: 'page 1 dan katta bo\'lsin' });
+  if (limit < 1 || limit > 100) return res.status(400).json({ xato: 'limit 1-100 orasida' });
+
+  // 3. Hisoblash
+  const jami = mahsulotlar.length;      // 50
+  const skip = (page - 1) * limit;     // page=2, limit=10 → skip=10
+  const sahifalar = Math.ceil(jami / limit);  // 50/10 = 5 sahifa
+
+  // 4. Kerakli qismni olish
+  const natija = mahsulotlar.slice(skip, skip + limit);
+
+  // 5. Javob (pagination meta bilan)
+  res.json({
+    muvaffaqiyat: true,
+    sahifa: page,
+    limit,
+    jami,
+    jami_sahifalar: sahifalar,
+    keyingi: page < sahifalar ? page + 1 : null,
+    oldingi: page > 1 ? page - 1 : null,
+    natija,
+  });
+});
+
+app.listen(3000);
+
+// === Misol ===
+// GET /mahsulotlar?page=1&limit=10
+// {
+//   "sahifa": 1, "limit": 10, "jami": 50,
+//   "jami_sahifalar": 5, "keyingi": 2, "oldingi": null,
+//   "natija": [{ id: 1, ...}, { id: 2, ...}, ...]
+// }`,
+    language: 'javascript',
+    livePreview: false,
+    annotations: [
+      { line: 16, text: 'page va limit — standart qiymatlar: page=1, limit=10. Foydalanuvchi bermasa shular ishlatiladi.' },
+      { line: 23, text: 'skip = (page - 1) * limit — nechanchi elementdan boshlash. page=3, limit=10 → skip=20.' },
+      { line: 24, text: 'Math.ceil(jami/limit) — jami sahifalar soni. 50/10=5, 51/10=Math.ceil(5.1)=6.' },
+      { line: 27, text: '.slice(skip, skip+limit) — massivdan kerakli qismni kesib olish.' },
+      { line: 32, text: 'keyingi/oldingi — frontend navigatsiya uchun. null bo\'lsa keyingi/oldingi sahifa yo\'q.' },
+    ],
+    tryIt: {
+      task: '100 ta foydalanuvchi massivi yarating. GET /users?page=X&limit=Y bilan sahifalashni amalga oshiring.',
+      starterCode: `const express = require('express');
+const app = express();
+
+// 100 ta soxta user
+const users = Array.from({ length: 100 }, (_, i) => ({
+  id: i + 1,
+  ism: \`Foydalanuvchi \${i + 1}\`,
+  email: \`user\${i + 1}@mail.com\`,
+}));
+
+app.get('/users', (req, res) => {
+  const page = parseInt(req.query.page) || 1;
+  const limit = parseInt(req.query.limit) || 10;
+
+  const jami = users.length;
+  const skip = (page - 1) * limit;
+  const sahifalar = Math.ceil(jami / limit);
+  const natija = users.slice(skip, skip + limit);
+
+  res.json({
+    sahifa: page,
+    limit,
+    jami,
+    jami_sahifalar: sahifalar,
+    keyingi: page < sahifalar ? page + 1 : null,
+    natija,
+  });
+});
+
+app.listen(3000);
+
+// ====== JAVOB ======
+/*
+// GET /users?page=1&limit=5 → 5 ta user, sahifa: 1, jami_sahifalar: 20
+// GET /users?page=2&limit=5 → keyingi 5 ta user
+// GET /users?page=20&limit=5 → keyingi: null (oxirgi sahifa)
+*/`,
+    },
+    quiz: [
+      {
+        question: 'page=3, limit=10 bo\'lganda skip qancha bo\'ladi?',
+        options: ['10', '20', '30', '3'],
+        answer: 1,
+      },
+      {
+        question: 'Jami 47 ta ma\'lumot va limit=10 bo\'lsa nechta sahifa kerak?',
+        options: ['4', '5', '6', '47'],
+        answer: 1,
+      },
+    ],
+  },
+
+  {
+    id: 'api-08',
+    title: 'Filtering va Search — Filtrlash va Qidiruv',
+    description: 'Filtering — muayyan mezon bo\'yicha ma\'lumotlarni saralash (narx, kategoriya). Search — matn bo\'yicha qidiruv. Ikkalasi birgalikda kuchli API imkonini beradi.',
+    code: `const express = require('express');
+const app = express();
+
+const mahsulotlar = [
+  { id: 1, nom: 'iPhone 15', narx: 12000000, kategoriya: 'telefon', brend: 'Apple', stok: true },
+  { id: 2, nom: 'Samsung S24', narx: 10000000, kategoriya: 'telefon', brend: 'Samsung', stok: true },
+  { id: 3, nom: 'MacBook Pro', narx: 25000000, kategoriya: 'noutbuk', brend: 'Apple', stok: false },
+  { id: 4, nom: 'Dell XPS', narx: 18000000, kategoriya: 'noutbuk', brend: 'Dell', stok: true },
+  { id: 5, nom: 'iPad Pro', narx: 9000000, kategoriya: 'planshet', brend: 'Apple', stok: true },
+];
+
+// GET /mahsulotlar?q=apple&kategoriya=telefon&minNarx=5000000&maxNarx=15000000&stok=true&sort=narx&tartib=asc
+app.get('/mahsulotlar', (req, res) => {
+  const { q, kategoriya, brend, minNarx, maxNarx, stok, sort, tartib } = req.query;
+  let natija = [...mahsulotlar];
+
+  // === Matn qidirish (nom bo'yicha) ===
+  if (q) {
+    natija = natija.filter(m =>
+      m.nom.toLowerCase().includes(q.toLowerCase()) ||
+      m.brend.toLowerCase().includes(q.toLowerCase())
+    );
+  }
+
+  // === Kategoriya filtri ===
+  if (kategoriya) {
+    natija = natija.filter(m => m.kategoriya === kategoriya);
+  }
+
+  // === Brend filtri ===
+  if (brend) {
+    natija = natija.filter(m => m.brend.toLowerCase() === brend.toLowerCase());
+  }
+
+  // === Narx oraliq filtri ===
+  if (minNarx) {
+    natija = natija.filter(m => m.narx >= parseInt(minNarx));
+  }
+  if (maxNarx) {
+    natija = natija.filter(m => m.narx <= parseInt(maxNarx));
+  }
+
+  // === Stok filtri ===
+  if (stok !== undefined) {
+    natija = natija.filter(m => m.stok === (stok === 'true'));
+  }
+
+  // === Saralash ===
+  if (sort) {
+    natija.sort((a, b) => {
+      if (tartib === 'desc') return b[sort] > a[sort] ? 1 : -1;
+      return a[sort] > b[sort] ? 1 : -1;
+    });
+  }
+
+  res.json({
+    jami: natija.length,
+    filtrlar: { q, kategoriya, brend, minNarx, maxNarx },
+    natija,
+  });
+});
+
+app.listen(3000);
+
+// Test:
+// GET /mahsulotlar?brend=Apple
+// GET /mahsulotlar?minNarx=10000000&maxNarx=20000000
+// GET /mahsulotlar?q=pro&sort=narx&tartib=asc`,
+    language: 'javascript',
+    livePreview: false,
+    annotations: [
+      { line: 19, text: 'Matn qidiruv — .includes() bilan. toLowerCase() katta-kichik harfdan qat\'iy nazar qidiradi.' },
+      { line: 27, text: 'Har bir filtr mustaqil. Faqat query parametr berilsa shu filtr ishlaydi, boshqalari o\'tkazib yuboriladi.' },
+      { line: 37, text: 'minNarx/maxNarx — parseInt() bilan stringdan raqamga. >= va <= bilan oraliqda filtrlash.' },
+      { line: 44, text: 'stok === "true" — query parametrlar string keladi. Boolean ga aylantirish kerak.' },
+    ],
+    tryIt: {
+      task: 'Kitoblar API. GET /kitoblar?muallif=&minYil=&maxYil=&q= barcha filtrlarni qo\'llab qing.',
+      starterCode: `const express = require('express');
+const app = express();
+
+const kitoblar = [
+  { id: 1, nom: 'Clean Code', muallif: 'Martin', yil: 2008, narx: 150000 },
+  { id: 2, nom: 'The Pragmatic', muallif: 'Hunt', yil: 1999, narx: 120000 },
+  { id: 3, nom: 'Design Patterns', muallif: 'GoF', yil: 1994, narx: 200000 },
+  { id: 4, nom: 'Clean Architecture', muallif: 'Martin', yil: 2017, narx: 160000 },
+];
+
+app.get('/kitoblar', (req, res) => {
+  const { q, muallif, minYil, maxYil } = req.query;
+  let natija = [...kitoblar];
+
+  if (q) natija = natija.filter(k => k.nom.toLowerCase().includes(q.toLowerCase()));
+  if (muallif) natija = natija.filter(k => k.muallif === muallif);
+  if (minYil) natija = natija.filter(k => k.yil >= parseInt(minYil));
+  if (maxYil) natija = natija.filter(k => k.yil <= parseInt(maxYil));
+
+  res.json({ jami: natija.length, natija });
+});
+
+app.listen(3000);
+
+// ====== JAVOB ======
+/*
+// GET /kitoblar?muallif=Martin → Clean Code, Clean Architecture
+// GET /kitoblar?minYil=2000   → Clean Code, Clean Architecture
+// GET /kitoblar?q=clean       → Clean Code, Clean Architecture
+// GET /kitoblar?muallif=Martin&minYil=2010 → Clean Architecture
+*/`,
+    },
+    quiz: [
+      {
+        question: 'req.query.stok = "true" ni boolean ga aylantirish uchun nima yoziladi?',
+        options: [
+          'Boolean(req.query.stok)',
+          'req.query.stok === "true"',
+          'parseInt(req.query.stok)',
+          'req.query.stok == true',
+        ],
+        answer: 1,
+      },
+    ],
+  },
+
+  {
+    id: 'api-09',
+    title: 'Pagination + Filtering birlashtirilgan',
+    description: 'Haqiqiy API larda filtrlash va sahifalash birgalikda ishlatiladi. Avval filter qo\'llanadi, keyin natijalar sahifalanadi. Bu eng ko\'p ishlatiladigan pattern.',
+    code: `const express = require('express');
+const app = express();
+
+// 100 ta soxta mahsulot
+const mahsulotlar = Array.from({ length: 100 }, (_, i) => ({
+  id: i + 1,
+  nom: \`Mahsulot \${i + 1}\`,
+  kategoriya: i % 2 === 0 ? 'elektronika' : 'kiyim',
+  narx: (i + 1) * 50000,
+  reyting: (Math.random() * 4 + 1).toFixed(1),
+}));
+
+// GET /mahsulotlar?kategoriya=elektronika&page=1&limit=5&sort=narx
+app.get('/mahsulotlar', (req, res) => {
+  const {
+    kategoriya,
+    q,
+    minNarx,
+    maxNarx,
+    sort = 'id',
+    tartib = 'asc',
+    page = 1,
+    limit = 10,
+  } = req.query;
+
+  // === 1. FILTRLASH ===
+  let natija = [...mahsulotlar];
+
+  if (kategoriya) natija = natija.filter(m => m.kategoriya === kategoriya);
+  if (q) natija = natija.filter(m => m.nom.toLowerCase().includes(q.toLowerCase()));
+  if (minNarx) natija = natija.filter(m => m.narx >= parseInt(minNarx));
+  if (maxNarx) natija = natija.filter(m => m.narx <= parseInt(maxNarx));
+
+  // === 2. SARALASH ===
+  natija.sort((a, b) => {
+    const ko = tartib === 'desc' ? -1 : 1;
+    return a[sort] > b[sort] ? ko : -ko;
+  });
+
+  // === 3. SAHIFALASH ===
+  const jamiFiltr = natija.length;           // Filtrdan keyin qolganlar
+  const p = parseInt(page);
+  const l = parseInt(limit);
+  const skip = (p - 1) * l;
+  const jami_sahifalar = Math.ceil(jamiFiltr / l);
+
+  natija = natija.slice(skip, skip + l);
+
+  // === Javob ===
+  res.json({
+    muvaffaqiyat: true,
+    sahifa: p,
+    limit: l,
+    jami_mos: jamiFiltr,       // Filtr bo'yicha mos kelganlar
+    jami_sahifalar,
+    keyingi: p < jami_sahifalar ? p + 1 : null,
+    natija,
+  });
+});
+
+app.listen(3000);`,
+    language: 'javascript',
+    livePreview: false,
+    annotations: [
+      { line: 15, text: 'Default qiymatlar destructuringda — page=1, limit=10, sort="id" — berilmasa shular ishlatiladi.' },
+      { line: 24, text: 'Muhim tartib: 1) filtrlash → 2) saralash → 3) sahifalash. Bu ketma-ketlik o\'zgarmaydi.' },
+      { line: 39, text: 'jamiFiltr — filtrdan keyin qolgan yozuvlar soni. Jami sahifalar shu asosda hisoblanadi.' },
+    ],
+    tryIt: {
+      task: 'Sahifalash + filtrlash birlashtirilgan API ni 200 ta talaba bilan sinab ko\'ring. ?yosh=&sahifa=&limit=5',
+      starterCode: `const express = require('express');
+const app = express();
+
+const talabalar = Array.from({ length: 200 }, (_, i) => ({
+  id: i + 1,
+  ism: \`Talaba \${i + 1}\`,
+  yosh: Math.floor(Math.random() * 10) + 18,  // 18-27
+  guvoh: Math.random() > 0.5 ? 'A' : 'B',
+}));
+
+app.get('/talabalar', (req, res) => {
+  const { guvoh, minYosh, maxYosh, page = 1, limit = 5 } = req.query;
+  let natija = [...talabalar];
+
+  if (guvoh) natija = natija.filter(t => t.guvoh === guvoh);
+  if (minYosh) natija = natija.filter(t => t.yosh >= parseInt(minYosh));
+  if (maxYosh) natija = natija.filter(t => t.yosh <= parseInt(maxYosh));
+
+  const jami = natija.length;
+  const p = parseInt(page);
+  const l = parseInt(limit);
+  const skip = (p - 1) * l;
+
+  res.json({
+    sahifa: p,
+    jami_mos: jami,
+    jami_sahifalar: Math.ceil(jami / l),
+    natija: natija.slice(skip, skip + l),
+  });
+});
+
+app.listen(3000);
+
+// ====== JAVOB ======
+/*
+// GET /talabalar?guvoh=A&page=1&limit=5 → A guruhdan birinchi 5 talaba
+// GET /talabalar?minYosh=20&maxYosh=22   → 20-22 yoshli talabalar
+*/`,
+    },
+    quiz: [
+      {
+        question: 'Filtering + Pagination da qaysi amal birinchi bajariladi?',
+        options: [
+          'Sahifalash, keyin filtrlash',
+          'Saralash, keyin sahifalash',
+          'Filtrlash, keyin saralash, keyin sahifalash',
+          'Hammasi bir vaqtda',
+        ],
+        answer: 2,
+      },
+    ],
+  },
+
+  {
+    id: 'api-10',
+    title: 'API Xavfsizligi va Rate Limiting',
+    description: 'API ni himoya qilish: rate limiting (so\'rovlar chastotasini cheklash), helmet (xavfsizlik headerlari), CORS, input sanitization. DDoS va brute-force hujumlaridan himoya.',
+    code: `const express = require('express');
+const rateLimit = require('express-rate-limit');
+const helmet = require('helmet');
+const cors = require('cors');
+const app = express();
+app.use(express.json());
+
+// === 1. Helmet — xavfsizlik headerlari ===
+app.use(helmet());
+// X-XSS-Protection, X-Frame-Options, HSTS va boshqa headerlarni qo'shadi
+
+// === 2. CORS — ruxsatli domenlar ===
+app.use(cors({
+  origin: process.env.ALLOWED_ORIGINS?.split(',') || 'http://localhost:3000',
+}));
+
+// === 3. Rate Limiting — so'rovlar sonini cheklash ===
+const umumiyLimit = rateLimit({
+  windowMs: 15 * 60 * 1000,  // 15 daqiqa
+  max: 100,                   // 15 daqiqada max 100 ta so'rov
+  message: { xato: 'Juda ko\'p so\'rov yuborildi. Biroz kuting.' },
+  standardHeaders: true,
+});
+
+// Login uchun qattiqroq limit
+const loginLimit = rateLimit({
+  windowMs: 60 * 60 * 1000,  // 1 soat
+  max: 5,                     // 1 soatda max 5 ta urinish
+  message: { xato: 'Juda ko\'p urinish. 1 soatdan keyin qayta urinib ko\'ring.' },
+});
+
+// Barcha routelarga umumiy limit
+app.use(umumiyLimit);
+
+// Faqat /login ga maxsus limit
+app.post('/login', loginLimit, (req, res) => {
+  const { email, parol } = req.body;
+  if (email === 'admin' && parol === '1234') {
+    return res.json({ token: 'abc123' });
+  }
+  res.status(401).json({ xato: 'Noto\'g\'ri ma\'lumotlar' });
+});
+
+app.get('/api/data', (req, res) => {
+  res.json({ xabar: 'Ma\'lumotlar' });
+});
+
+app.listen(3000);
+
+// npm install express-rate-limit helmet cors`,
+    language: 'javascript',
+    livePreview: false,
+    annotations: [
+      { line: 9, text: 'helmet() — bir nechta xavfsizlik headerlarini avtomatik qo\'shadi. Har doim ishlatish tavsiya etiladi.' },
+      { line: 18, text: 'windowMs — vaqt oynasi (ms). 15*60*1000 = 15 daqiqa. max — shu vaqt ichida max so\'rovlar.' },
+      { line: 27, text: 'Login uchun alohida qattiq limit — brute-force hujumlardan himoya. 5 urinish/soat.' },
+      { line: 34, text: 'app.use(umumiyLimit) — barcha routelarga. app.post("/login", loginLimit) — faqat loginGa.' },
+    ],
+    tryIt: {
+      task: 'Rate limiter qo\'shing: 1 daqiqada max 10 ta so\'rov. Oshib ketsa 429 status va xabar qaytaring.',
+      starterCode: `const express = require('express');
+const rateLimit = require('express-rate-limit');
+const app = express();
+
+const limit = rateLimit({
+  windowMs: 60 * 1000,   // 1 daqiqa
+  max: 10,               // Max 10 so'rov
+  message: {
+    xato: 'Juda ko\'p so\'rov! 1 daqiqa kuting.',
+    status: 429,
+  },
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
+app.use(limit);
+
+app.get('/api', (req, res) => {
+  res.json({ xabar: 'Ma\'lumotlar muvaffaqiyatli olindi' });
+});
+
+app.listen(3000, () => console.log('Port 3000'));
+
+// ====== JAVOB ======
+/*
+// 1-10 ta so'rov → 200 OK
+// 11+ ta so'rov → 429 Too Many Requests + xato xabari
+*/`,
+    },
+    quiz: [
+      {
+        question: 'Rate limiting nima uchun ishlatiladi?',
+        options: [
+          'Ma\'lumotlarni tezroq yuklash uchun',
+          'Juda ko\'p so\'rovlar bilan hujum (DDoS/brute-force) dan himoya uchun',
+          'API ni sekinlashtirish uchun',
+          'CORS xatosini hal qilish uchun',
+        ],
         answer: 1,
       },
     ],
