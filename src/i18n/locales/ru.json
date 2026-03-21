@@ -1,0 +1,97 @@
+{
+  "nav": {
+    "home": "Главная",
+    "dashboard": "Панель",
+    "login": "Войти",
+    "logout": "Выйти",
+    "courses": "Курсы"
+  },
+  "landing": {
+    "hero_title": "Научись программировать",
+    "hero_subtitle": "Интерактивная платформа для изучения веб-разработки с нуля до профессионала",
+    "start_learning": "Начать обучение",
+    "view_courses": "Смотреть курсы",
+    "topics_title": "Все курсы",
+    "topics_subtitle": "9 полных курсов — от HTML до MongoDB",
+    "lessons": "уроков",
+    "free": "Бесплатно",
+    "stats_learners": "Учеников",
+    "stats_lessons": "Уроков",
+    "stats_courses": "Курсов",
+    "stats_hours": "Часов контента"
+  },
+  "lesson": {
+    "mark_complete": "Отметить как пройденный",
+    "completed": "Пройдено ✓",
+    "try_it": "Попробуй сам",
+    "run_code": "Запустить",
+    "reset_code": "Сбросить",
+    "output": "Результат",
+    "quiz_title": "Проверь себя",
+    "check_answer": "Проверить",
+    "correct": "Правильно! 🎉",
+    "wrong": "Неверно. Попробуй ещё раз.",
+    "next_lesson": "Следующий урок →",
+    "prev_lesson": "← Предыдущий урок",
+    "live_preview": "Предварительный просмотр",
+    "code_example": "Пример кода",
+    "annotations": "Разбор по строкам",
+    "line": "Строка",
+    "progress": "Прогресс"
+  },
+  "dashboard": {
+    "title": "Моё обучение",
+    "welcome": "Добро пожаловать",
+    "continue": "Продолжить",
+    "completed_lessons": "Пройдено уроков",
+    "total_progress": "Общий прогресс",
+    "start_course": "Начать курс",
+    "resume_course": "Продолжить",
+    "completed_courses": "Завершённые курсы",
+    "in_progress": "В процессе",
+    "not_started": "Не начато"
+  },
+  "login": {
+    "title": "Войти в DevLearn",
+    "subtitle": "Продолжи своё обучение",
+    "email": "Email",
+    "password": "Пароль",
+    "sign_in": "Войти",
+    "sign_in_google": "Войти через Google",
+    "or": "или",
+    "no_account": "Нет аккаунта?",
+    "register": "Зарегистрироваться",
+    "register_title": "Создать аккаунт",
+    "have_account": "Уже есть аккаунт?",
+    "name": "Имя",
+    "confirm_password": "Подтвердите пароль",
+    "error_email": "Неверный email или пароль",
+    "error_generic": "Произошла ошибка"
+  },
+  "topics": {
+    "html": "HTML",
+    "css": "CSS",
+    "javascript": "JavaScript",
+    "react": "React",
+    "nextjs": "Next.js",
+    "nodejs": "Node.js",
+    "express": "Express.js",
+    "api": "API & Async",
+    "mongodb": "MongoDB"
+  },
+  "sidebar": {
+    "lessons": "уроков",
+    "completed": "пройдено"
+  },
+  "common": {
+    "loading": "Загрузка...",
+    "error": "Ошибка",
+    "copy": "Копировать",
+    "copied": "Скопировано!",
+    "close": "Закрыть",
+    "back": "Назад",
+    "next": "Далее",
+    "save": "Сохранить",
+    "cancel": "Отмена"
+  }
+}

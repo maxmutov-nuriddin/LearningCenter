@@ -1,0 +1,70 @@
+.code-block-wrapper {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #0d1117;
+}
+
+.code-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: #161b22;
+  border-bottom: 1px solid var(--border);
+}
+.code-lang-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--surface-3);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.copy-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  padding: 4px 12px;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+.copy-btn:hover { color: var(--text); border-color: var(--border-hover); }
+
+.code-block-body { overflow: hidden; }
+
+.annotations-section {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 12px;
+}
+.annotations-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.annotation-item {
+  display: flex;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  margin-bottom: 3px;
+  transition: background 0.15s;
+  cursor: default;
+}
+.annotation-item.highlighted { background: rgba(255,255,0,0.06); }
+.annotation-line {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 52px;
+  font-family: monospace;
+  flex-shrink: 0;
+}
+.annotation-text { font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; }

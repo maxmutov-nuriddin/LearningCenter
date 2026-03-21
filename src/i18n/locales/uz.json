@@ -1,0 +1,97 @@
+{
+  "nav": {
+    "home": "Bosh sahifa",
+    "dashboard": "Boshqaruv",
+    "login": "Kirish",
+    "logout": "Chiqish",
+    "courses": "Kurslar"
+  },
+  "landing": {
+    "hero_title": "Dasturlashni o'rgan",
+    "hero_subtitle": "Noldan professionalgacha veb-dasturlashni o'rganish uchun interaktiv platforma",
+    "start_learning": "O'rganishni boshlash",
+    "view_courses": "Kurslarni ko'rish",
+    "topics_title": "Barcha kurslar",
+    "topics_subtitle": "9 ta to'liq kurs — HTMLdan MongoDBgacha",
+    "lessons": "dars",
+    "free": "Bepul",
+    "stats_learners": "O'quvchilar",
+    "stats_lessons": "Darslar",
+    "stats_courses": "Kurslar",
+    "stats_hours": "Soat kontent"
+  },
+  "lesson": {
+    "mark_complete": "Tugatildi deb belgilash",
+    "completed": "Tugallandi ✓",
+    "try_it": "O'zing sinab ko'r",
+    "run_code": "Ishga tushirish",
+    "reset_code": "Tiklash",
+    "output": "Natija",
+    "quiz_title": "O'zingni sinab ko'r",
+    "check_answer": "Tekshirish",
+    "correct": "To'g'ri! 🎉",
+    "wrong": "Noto'g'ri. Qayta urinib ko'r.",
+    "next_lesson": "Keyingi dars →",
+    "prev_lesson": "← Oldingi dars",
+    "live_preview": "Jonli ko'rinish",
+    "code_example": "Kod misoli",
+    "annotations": "Qator bo'yicha tahlil",
+    "line": "Qator",
+    "progress": "Jarayon"
+  },
+  "dashboard": {
+    "title": "Mening ta'limim",
+    "welcome": "Xush kelibsiz",
+    "continue": "Davom ettirish",
+    "completed_lessons": "O'tilgan darslar",
+    "total_progress": "Umumiy progress",
+    "start_course": "Kursni boshlash",
+    "resume_course": "Davom ettirish",
+    "completed_courses": "Tugallangan",
+    "in_progress": "Jarayonda",
+    "not_started": "Boshlanmagan"
+  },
+  "login": {
+    "title": "DevLearn'ga kirish",
+    "subtitle": "O'qishingizni davom ettiring",
+    "email": "Email",
+    "password": "Parol",
+    "sign_in": "Kirish",
+    "sign_in_google": "Google orqali kirish",
+    "or": "yoki",
+    "no_account": "Akkauntingiz yo'qmi?",
+    "register": "Ro'yxatdan o'tish",
+    "register_title": "Akkaunt yaratish",
+    "have_account": "Akkauntingiz bormi?",
+    "name": "Ism",
+    "confirm_password": "Parolni tasdiqlash",
+    "error_email": "Noto'g'ri email yoki parol",
+    "error_generic": "Xatolik yuz berdi"
+  },
+  "topics": {
+    "html": "HTML",
+    "css": "CSS",
+    "javascript": "JavaScript",
+    "react": "React",
+    "nextjs": "Next.js",
+    "nodejs": "Node.js",
+    "express": "Express.js",
+    "api": "API & Async",
+    "mongodb": "MongoDB"
+  },
+  "sidebar": {
+    "lessons": "dars",
+    "completed": "o'tildi"
+  },
+  "common": {
+    "loading": "Yuklanmoqda...",
+    "error": "Xatolik",
+    "copy": "Nusxa olish",
+    "copied": "Nusxa olindi!",
+    "close": "Yopish",
+    "back": "Orqaga",
+    "next": "Keyingi",
+    "save": "Saqlash",
+    "cancel": "Bekor qilish"
+  }
+}

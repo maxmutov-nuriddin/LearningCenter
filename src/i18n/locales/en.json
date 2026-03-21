@@ -1,0 +1,97 @@
+{
+  "nav": {
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "login": "Login",
+    "logout": "Logout",
+    "courses": "Courses"
+  },
+  "landing": {
+    "hero_title": "Learn to Code",
+    "hero_subtitle": "Interactive platform for learning web development from zero to professional",
+    "start_learning": "Start Learning",
+    "view_courses": "View Courses",
+    "topics_title": "All Courses",
+    "topics_subtitle": "9 complete courses — from HTML to MongoDB",
+    "lessons": "lessons",
+    "free": "Free",
+    "stats_learners": "Learners",
+    "stats_lessons": "Lessons",
+    "stats_courses": "Courses",
+    "stats_hours": "Hours of content"
+  },
+  "lesson": {
+    "mark_complete": "Mark as Complete",
+    "completed": "Completed ✓",
+    "try_it": "Try It Yourself",
+    "run_code": "Run",
+    "reset_code": "Reset",
+    "output": "Output",
+    "quiz_title": "Test Yourself",
+    "check_answer": "Check",
+    "correct": "Correct! 🎉",
+    "wrong": "Wrong. Try again.",
+    "next_lesson": "Next Lesson →",
+    "prev_lesson": "← Previous Lesson",
+    "live_preview": "Live Preview",
+    "code_example": "Code Example",
+    "annotations": "Line by Line",
+    "line": "Line",
+    "progress": "Progress"
+  },
+  "dashboard": {
+    "title": "My Learning",
+    "welcome": "Welcome back",
+    "continue": "Continue",
+    "completed_lessons": "Lessons completed",
+    "total_progress": "Total progress",
+    "start_course": "Start Course",
+    "resume_course": "Resume",
+    "completed_courses": "Completed",
+    "in_progress": "In Progress",
+    "not_started": "Not Started"
+  },
+  "login": {
+    "title": "Sign in to DevLearn",
+    "subtitle": "Continue your learning journey",
+    "email": "Email",
+    "password": "Password",
+    "sign_in": "Sign In",
+    "sign_in_google": "Sign in with Google",
+    "or": "or",
+    "no_account": "Don't have an account?",
+    "register": "Register",
+    "register_title": "Create Account",
+    "have_account": "Already have an account?",
+    "name": "Name",
+    "confirm_password": "Confirm Password",
+    "error_email": "Invalid email or password",
+    "error_generic": "An error occurred"
+  },
+  "topics": {
+    "html": "HTML",
+    "css": "CSS",
+    "javascript": "JavaScript",
+    "react": "React",
+    "nextjs": "Next.js",
+    "nodejs": "Node.js",
+    "express": "Express.js",
+    "api": "API & Async",
+    "mongodb": "MongoDB"
+  },
+  "sidebar": {
+    "lessons": "lessons",
+    "completed": "completed"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "save": "Save",
+    "cancel": "Cancel"
+  }
+}

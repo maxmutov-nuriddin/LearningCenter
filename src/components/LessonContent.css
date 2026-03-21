@@ -1,0 +1,97 @@
+.lesson-content {
+  padding: 32px 40px;
+  max-width: 900px;
+}
+.lesson-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  color: var(--text-muted);
+}
+.lesson-header {
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--border);
+}
+.lesson-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+.breadcrumb-sep { color: var(--text-dim); }
+.lesson-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+.lesson-description {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+.lesson-section { margin-bottom: 32px; }
+.section-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lesson-footer {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.btn-complete {
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 2px solid transparent;
+  color: white;
+  transition: all 0.2s;
+  align-self: flex-start;
+}
+.btn-complete.completed {
+  background: rgba(34,197,94,0.15);
+  color: #22c55e;
+  border-color: #22c55e;
+  cursor: default;
+}
+.btn-complete:not(.completed):hover { filter: brightness(1.1); transform: translateY(-1px); }
+.btn-complete:disabled { cursor: not-allowed; }
+.lesson-nav {
+  display: flex;
+  gap: 10px;
+}
+.btn-nav {
+  padding: 10px 20px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.btn-nav:hover:not(:disabled) { border-color: var(--border-hover); color: var(--text); }
+.btn-nav:disabled { opacity: 0.3; cursor: not-allowed; }
+.btn-nav.next { border-color: currentColor; }
+
+@media (max-width: 768px) {
+  .lesson-content { padding: 20px 16px; }
+  .lesson-title { font-size: 1.4rem; }
+}
