@@ -1,16 +1,46 @@
-# React + Vite
+# DevLearn — Interactive Web Development Learning Center
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A learning platform for web development with structured lessons, a live code editor and quizzes. Students read a lesson, write code in the browser, see the result instantly and check their understanding.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Lessons for **HTML, CSS, JavaScript, React, Node.js, Express, MongoDB, Next.js** and **APIs**
+- In-browser **code editor** (Monaco) with **live preview**
+- Syntax-highlighted code blocks and per-lesson **quizzes**
+- Sidebar navigation, dashboard and progress-oriented layout
+- Firebase authentication with password setup
+- Multi-language UI (i18next)
+- Smooth animations (Framer Motion)
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React · Vite · React Router · Zustand · Firebase · Monaco Editor · i18next · Framer Motion
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+cp .env.example .env     # add your Firebase project values
+npm run dev
+```
+
+Scripts: `npm run dev`, `npm run build`, `npm run preview`, `npm run lint`.
+
+## Project Structure
+
+```
+src/
+├── components/  # CodeEditor, LivePreview, Quiz, LessonContent, Sidebar, Navbar
+├── data/        # lesson content by topic
+├── firebase/    # Firebase config
+├── i18n/        # translations
+├── pages/       # Landing, Login, Dashboard, LearnPage
+└── store/       # Zustand state
+```
+
+See [CHANGELOG.md](./CHANGELOG.md) for the release history.
+
+## Author
+
+**Nuriddin Maxmutov** — Lead Full-Stack Developer, Tashkent, Uzbekistan
+[Portfolio](https://mvnuriddin.uz) · [LinkedIn](https://www.linkedin.com/in/nuriddin-maxmutov-757237379/) · [GitHub](https://github.com/maxmutov-nuriddin)
